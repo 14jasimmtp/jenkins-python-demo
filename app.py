@@ -1,6 +1,6 @@
 """
 Environment variables:
-    APP_VERSION   Application version shown by / and /version (default: 1.0.0)
+    APP_VERSION   Application version shown by / and /version (default: 1.0.1)
     PORT          Flask listening port (default: 5000)
     REDIS_HOST    Redis hostname (default: redis-db)
     REDIS_PORT    Redis port (default: 6379)
@@ -14,7 +14,7 @@ from flask import Flask, jsonify
 
 app = Flask(__name__)
 
-APP_VERSION = os.getenv("APP_VERSION", "1.0.0")
+APP_VERSION = os.getenv("APP_VERSION", "1.0.1")
 PORT = int(os.getenv("PORT", "5000"))
 REDIS_HOST = os.getenv("REDIS_HOST", "redis-db")
 REDIS_PORT = int(os.getenv("REDIS_PORT", "6379"))
@@ -27,7 +27,7 @@ def home():
     """Basic application information."""
     return jsonify(
         message="Hello from Docker!",
-        application="Docker Day 2 and Day 3 Training",
+        application="Docker Day  Training",
         version=APP_VERSION,
         endpoints=["/", "/health", "/version", "/redis"],
     )
@@ -43,7 +43,6 @@ def health():
 def version():
     """Return the version supplied through APP_VERSION."""
     return jsonify(version=APP_VERSION)
-
 
 @app.get("/redis")
 def redis_demo():
@@ -94,4 +93,4 @@ def redis_demo():
 
 if __name__ == "__main__":
     # Listen on all container interfaces so Docker port publishing can reach it.
-    app.run(host="0.0.0.0", port=PORT)
+    app.run(host="0.0.0.0", port=PORT, debug=True)
