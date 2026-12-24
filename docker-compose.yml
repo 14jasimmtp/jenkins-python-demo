@@ -1,5 +1,4 @@
 services:
-
   web:
     image: nginx:alpine
     container_name: day5-web

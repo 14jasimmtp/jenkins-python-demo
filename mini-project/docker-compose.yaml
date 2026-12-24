@@ -1,0 +1,34 @@
+services:
+
+  backend:
+    build:
+      context: ./backend
+    container_name: task-backend
+    environment:
+      DB_PATH: /data/tasks.db
+    volumes:
+      - task-data:/data
+    networks:
+      - app-network
+    expose:
+      - "5004"
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: task-frontend
+    environment:
+      BACKEND_URL: http://backend:5004
+    ports:
+      - "8085:8080"
+    networks:
+      - app-network
+    depends_on:
+      - backend
+
+networks:
+  app-network:
+    driver: bridge
+
+volumes:
+  task-data:
