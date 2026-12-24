@@ -4,4 +4,4 @@ def total(price, quantity):
 
 
 if __name__ == "__main__":
-    print(f"3 items at Rs 100 each cost Rs {total(100, 3)}")
+    print(f"3 items at Rs 150 each cost Rs {total(150, 3)}")
